@@ -1,0 +1,6 @@
+* text=auto
+third_party/** text eol=lf
+*.pt binary
+*.zip binary
+*.png binary
+*.pdf binary

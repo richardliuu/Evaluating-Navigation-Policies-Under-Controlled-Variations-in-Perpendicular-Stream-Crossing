@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# New evaluation or training runs; the released results are listed explicitly.
+results/*
+!results/README.md
+!results/paper_rerun/
+!results/sarl_retrained_replication/
+!results/sarl_diagnosis_summary/

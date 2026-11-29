@@ -1,0 +1,86 @@
+{
+  "artifact_root": "artifacts",
+  "schema_version": "final-inference-artifact-manifest-v1",
+  "artifacts": [
+    {
+      "algorithm": "ppo",
+      "artifact_path": "artifacts/ppo/seed_1101_step_0819200.zip",
+      "checkpoint_step": 819200,
+      "file_size": 165249,
+      "training_seed": 1101
+    },
+    {
+      "algorithm": "ppo",
+      "artifact_path": "artifacts/ppo/seed_2202_step_0819200.zip",
+      "checkpoint_step": 819200,
+      "file_size": 165265,
+      "training_seed": 2202
+    },
+    {
+      "algorithm": "ppo",
+      "artifact_path": "artifacts/ppo/seed_3303_step_0819200.zip",
+      "checkpoint_step": 819200,
+      "file_size": 165265,
+      "training_seed": 3303
+    },
+    {
+      "algorithm": "ppo",
+      "artifact_path": "artifacts/ppo/seed_4404_step_0819200.zip",
+      "checkpoint_step": 819200,
+      "file_size": 165263,
+      "training_seed": 4404
+    },
+    {
+      "algorithm": "ppo",
+      "artifact_path": "artifacts/ppo/seed_5505_step_0819200.zip",
+      "checkpoint_step": 819200,
+      "file_size": 165249,
+      "training_seed": 5505
+    },
+    {
+      "algorithm": "adapted_sarl",
+      "artifact_path": "artifacts/adapted_sarl/seed_1101_step_0716800.pt",
+      "checkpoint_step": 716800,
+      "file_size": 392937,
+      "policy_label": "adapted_sarl_retrained_from_scratch_stable_softmax_v1",
+      "numerical_implementation": "stable_softmax_zero_mask_v1",
+      "training_seed": 1101
+    },
+    {
+      "algorithm": "adapted_sarl",
+      "artifact_path": "artifacts/adapted_sarl/seed_2202_step_0716800.pt",
+      "checkpoint_step": 716800,
+      "file_size": 392937,
+      "policy_label": "adapted_sarl_retrained_from_scratch_stable_softmax_v1",
+      "numerical_implementation": "stable_softmax_zero_mask_v1",
+      "training_seed": 2202
+    },
+    {
+      "algorithm": "adapted_sarl",
+      "artifact_path": "artifacts/adapted_sarl/seed_3303_step_0716800.pt",
+      "checkpoint_step": 716800,
+      "file_size": 392937,
+      "policy_label": "adapted_sarl_retrained_from_scratch_stable_softmax_v1",
+      "numerical_implementation": "stable_softmax_zero_mask_v1",
+      "training_seed": 3303
+    },
+    {
+      "algorithm": "adapted_sarl",
+      "artifact_path": "artifacts/adapted_sarl/seed_4404_step_0716800.pt",
+      "checkpoint_step": 716800,
+      "file_size": 392937,
+      "policy_label": "adapted_sarl_retrained_from_scratch_stable_softmax_v1",
+      "numerical_implementation": "stable_softmax_zero_mask_v1",
+      "training_seed": 4404
+    },
+    {
+      "algorithm": "adapted_sarl",
+      "artifact_path": "artifacts/adapted_sarl/seed_5505_step_0716800.pt",
+      "checkpoint_step": 716800,
+      "file_size": 392937,
+      "policy_label": "adapted_sarl_retrained_from_scratch_stable_softmax_v1",
+      "numerical_implementation": "stable_softmax_zero_mask_v1",
+      "training_seed": 5505
+    }
+  ]
+}

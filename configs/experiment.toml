@@ -1,0 +1,119 @@
+# All settings of the crossing benchmark: world, traffic, evaluation conditions,
+# scenario seeds, and the PPO / adapted-SARL training hyperparameters.
+
+[world]
+timestep_s = 0.02                 # physics step; policies act every step
+road_min = [-18.0, 2.0]           # road outline (drawing, observation scaling)
+road_max = [42.0, 10.0]
+
+[pedestrian]
+start = [11.0, 5.75]
+radius_m = 0.5
+speed_mps = 1.5                   # speed while MOVE is selected
+
+[vehicle]
+size_m = [2.5, 1.0]
+spawn_x = -10.0
+despawn_x = 40.0                  # removed once the center passes this x
+reference_speed_mps = 7.0         # scales vehicle speed in the PPO observation
+
+[streams]
+y = [7.0, 9.5]                    # stream center lines; one-stream traffic uses the first
+conflict_x = 11.0                 # where the pedestrian path crosses each stream
+conflict_size_m = [1.0, 1.0]
+
+[goal]
+center = [11.0, 11.0]
+size_m = [10.0, 0.01]
+
+[episode]
+warmup_s = 5.0                    # traffic runs, pedestrian is held in place
+horizon_s = 20.0                  # time allowed for crossing after the warm-up
+
+[reward]                          # terminal only; every other step gives 0
+success = 1.0
+collision = -1.0
+timeout = -1.0
+
+[traffic]                         # shared by training and all evaluation conditions
+first_vehicle_s_range = [0.5, 3.0]
+vehicle_speed_mps_range = [6.0, 8.0]
+
+[training_traffic]
+headway_s_range = [2.0, 4.0]      # time between consecutive spawns
+
+# Evaluation conditions (paper Table 1). Headway is the time between consecutive
+# arrivals at the conflict region. acceleration_mps2 = 1.0 means each vehicle
+# draws an acceleration from [-1, 1] m/s^2 at fixed intervals.
+[conditions.H1-D0-S1]
+headway_s_range = [1.5, 2.0]
+acceleration_mps2 = 0.0
+streams = 1
+
+[conditions.H2-D0-S1]
+headway_s_range = [2.5, 3.5]
+acceleration_mps2 = 0.0
+streams = 1
+
+[conditions.H3-D0-S1]
+headway_s_range = [3.5, 4.5]
+acceleration_mps2 = 0.0
+streams = 1
+
+[conditions.H2-D1-S1]
+headway_s_range = [2.5, 3.5]
+acceleration_mps2 = 1.0
+streams = 1
+
+[conditions.H2-D0-S2]
+headway_s_range = [2.5, 3.5]
+acceleration_mps2 = 0.0
+streams = 2
+
+[perturbed_dynamics]              # used when acceleration_mps2 > 0
+speed_bounds_mps = [5.0, 9.0]
+update_interval_s = 0.5
+
+[seeds]                           # inclusive scenario-seed ranges
+train = [0, 999]
+validation = [1000, 1199]
+test = [1200, 1499]
+model = [1101, 2202, 3303, 4404, 5505]
+
+[training]
+environment_decisions = 1024000
+checkpoint_every = 51200
+
+[ppo]
+learning_rate = 0.0003
+rollout_steps = 2048
+batch_size = 256
+update_epochs = 10
+gamma = 0.999
+gae_lambda = 1.0
+clip_range = 0.2
+value_coefficient = 0.5
+entropy_coefficient = 0.01
+max_gradient_norm = 0.5
+hidden_layers = [64, 64]          # separate actor and critic MLPs, tanh
+
+[sarl]
+learning_rate = 0.001
+batch_size = 100
+replay_capacity = 100000
+gamma = 0.9
+learning_starts = 10000           # all intervals are in environment decisions
+train_every = 4
+target_update_every = 10000
+max_gradient_norm = 10.0
+epsilon_start = 0.5
+epsilon_end = 0.1
+epsilon_decay_decisions = 409600
+mlp1_dims = [150, 100]
+mlp2_dims = [100, 50]
+mlp3_dims = [150, 100, 100, 1]
+attention_dims = [100, 100, 1]
+
+[checkpoint_selection]            # a step is eligible only below these collision rates
+max_collision_rate = 0.05         # pooled over the five model seeds
+max_seed_collision_rate = 0.1     # for any single model seed
