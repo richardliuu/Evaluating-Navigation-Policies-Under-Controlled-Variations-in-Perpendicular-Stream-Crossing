@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or the released checkpoints, please cite the paper."
+title: "Crossing2D: code and checkpoints for Evaluating Navigation Policies Under Controlled Variations in Perpendicular Stream Crossing"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: "Liu"
+    given-names: "Richard"
+  - family-names: "Lu"
+    given-names: "Roy"
+repository-code: "https://github.com/richardliuu/Evaluating-Navigation-Policies-Under-Controlled-Variations-in-Perpendicular-Stream-Crossing"
+preferred-citation:
+  type: conference-paper
+  title: "Evaluating Navigation Policies Under Controlled Variations in Perpendicular Stream Crossing"
+  authors:
+    - family-names: "Liu"
+      given-names: "Richard"
+    - family-names: "Lu"
+      given-names: "Roy"
+  collection-title: "New in Machine Learning (NewInML) at NeurIPS 2026"
+  year: 2026
